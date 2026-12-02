@@ -3,7 +3,6 @@
 import math
 
 def main(*argv):
-    print("in main")
     with open("input.txt") as f:
         inputs = [int(line.strip()) for line in list(f) if len(line.strip()) > 0]
         frequencies = {}
