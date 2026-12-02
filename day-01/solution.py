@@ -9,9 +9,8 @@ def main(*argv):
         for i in inputs:
             frequencies[i] = frequencies.setdefault(i, 0) + 1
         sorted_nums = sorted(frequencies.items(), key=lambda item: -item[1])
-        top_three = sorted_nums[0:3]
-        print(top_three)
-        print(f"multiple: {math.prod([d[0] for d in top_three])}")  
+        print(f"top three: {math.prod([d[0] for d in sorted_nums[0:3]])}")  
+        print(f"bottom three: {math.prod([d[0] for d in sorted_nums[-3:]])}")  
 
 if __name__ == "__main__":
     main()
