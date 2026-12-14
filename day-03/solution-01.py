@@ -25,25 +25,35 @@ def trees_from_input(input):
     ]
 
 
+def sparse_transpose(matrix, width):
+    """Transposes a matrix with ragged rows of Trees (sparse values) into ragged columns"""
+    return [
+        [tree for row in matrix for tree in row if tree.y == col]
+        for col in range(width)
+    ]
+
+
 grid = None
+grid_width = 0
+filename = "input.txt"
 if "--short" in sys.argv:
-    with open("input-short.txt", "r", encoding="utf-8") as file:
-        grid = trees_from_input(file)
-        if DEBUG:
-            for y, line in enumerate(grid):
-                print(f"{y}: {line}")
-else:
-    with open("input.txt", "r", encoding="utf-8") as file:
-        grid = trees_from_input(file)
-        if DEBUG:
-            for y, line in enumerate(grid):
-                print(f"{y}: {line}")
+    filename = "input-short.txt"
+
+with open(filename, "r", encoding="utf-8") as file:
+    grid_width = len(file.readline().strip())
+    file.seek(0)
+    grid = trees_from_input(file)
+    if DEBUG:
+        for y, line in enumerate(grid):
+            print(f"{y}: {line}")
 
 edges_h = [Edge(a, b) for trees in grid for a, b in combinations(trees, 2)]
 edges_v = [
     Edge(a, b)
-    for trees in [list(row) for row in zip(*grid)]
+    for trees in sparse_transpose(grid, grid_width)
+    if len(trees) > 0
     for a, b in combinations(trees, 2)
+    if a.y == b.y
 ]
 
 print("horizontal:")
